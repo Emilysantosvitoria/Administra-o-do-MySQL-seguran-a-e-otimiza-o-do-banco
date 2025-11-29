@@ -1,0 +1,27 @@
+SELECT A.Nome_Do_Produto 
+FROM tabela_de_produtos A;
+
+SELECT A.Nome_Do_Produto, C.Quantidade
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto;
+
+SELECT B.Data_Venda AS Ano
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto
+INNER JOIN notas_fiscais B ON C.Numero = B.Numero;
+
+SELECT SUM(C.Quantidade), A.Nome_Do_Produto, YEAR(B.Data_Venda) AS Ano
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto
+INNER JOIN notas_fiscais B ON C.Numero = B.Numero
+GROUP BY A.Nome_Do_Produto, YEAR(B.Data_Venda)
+ORDER BY A.Nome_Do_Produto, YEAR(B.Data_Venda);
+
+Select * From Notas_Fiscais Where Data_Venda = 20170101
+Explain Format = Json Select * From Notas_Fiscais Where Data_Venda = 20170101\G
+Alter Table Notas_Fiscais Add Index Data_Venda (Data_Venda)
+
+Select * From Notas_Fiscais Where Data_Venda = 20170101
+Alter Table Notas_Fiscais Add Index(Data_Venda)Select * From Notas_Fiscais_2 Where Data_Venda = 20170101
+Mysqlslap -uroot -p --concurrency=100 --iterations=10 --create-schema sucos_vendas --query="Select * From Notas_Fiscais Where Data_Venda = 20170101"
+Mysqlslap -uroot -p --concurrency=100 --iterations=10 --create-schema sucos_vendas --query="Select * From Notas_Fiscais_2 Where Data_Venda = 20170101"

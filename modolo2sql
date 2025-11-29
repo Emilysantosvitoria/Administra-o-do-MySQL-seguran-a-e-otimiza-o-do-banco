@@ -1,0 +1,19 @@
+SHOW GLOBAL STATUS LIKE 'Created_tmp_disk_tables';
+SHOW GLOBAL STATUS LIKE 'Created_tmp_tables';
+
+SHOW GLOBAL VARIABLES LIKE 'tmp_table_size';
+
+SET GLOBAL tmp_table_size = 2166610944;
+
+CREATE TABLE Default_Table (
+    ID INT,
+    nome VARCHAR(100)
+);
+
+ALTER TABLE Default_Table ENGINE = MyISAM;
+
+CREATE TABLE Default_Table2 (
+    ID INT,
+    nome VARCHAR(100)
+) ENGINE = MEMORY;
+
